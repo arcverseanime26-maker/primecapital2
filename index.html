@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime Capital - LoanTrack</title>
+<style>
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{margin:0;background:#0f172a;color:#fff;padding:16px}
+.card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
+h1{font-size:24px;margin:0}h1 span{color:#22c55e}
+.small{color:#94a3b8;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:#0f172a;border-radius:12px;padding:12px}
+.stat b{font-size:22px;display:block}.green{color:#22c55e}.red{color:#ef4444}.yellow{color:#eab308}
+input,select{width:100%;padding:12px;border-radius:10px;border:0;background:#0f172a;color:#fff;margin-top:8px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#22c55e;font-weight:800;margin-top:10px}
+.loan{background:#0f172a;border-radius:12px;padding:12px;margin-top:10px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.badge{padding:4px 8px;border-radius:20px;font-size:11px;background:#334155}
+.del{background:#ef4444;color:#fff;padding:6px 10px;border-radius:8px;width:auto;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="card"><h1>PRIME <span>CAPITAL</span></h1><div class="small">LoanTrack • Manage Loans • Track Repayments</div>
+<div class="grid">
+<div class="stat"><span class="small">Total Lent</span><b id="tLent">₦0</b></div>
+<div class="stat"><span class="small">Collected</span><b class="green" id="tColl">₦0</b></div>
+<div class="stat"><span class="small">Outstanding</span><b class="yellow" id="tOut">₦0</b></div>
+<div class="stat"><span class="small">Active Loans</span><b id="tCount">0</b></div>
+</div></div>
+<div class="card"><h3 style="margin:0">+ Add New Loan</h3>
+<input id="name" placeholder="Borrower Name e.g. Chinedu Okafor">
+<input id="phone" placeholder="Phone Number">
+<input id="amount" type="number" placeholder="Loan Amount ₦">
+<input id="interest" type="number" placeholder="Interest % e.g. 10">
+<input id="date" type="date">
+<select id="status"><option value="Active">Active</option><option value="Paid">Paid</option><option value="Overdue">Overdue</option></select>
+<button onclick="addLoan()">Save Loan</button></div>
+<div class="card"><h3 style="margin:0">All Loans</h3><div id="list"></div><div id="empty" class="small" style="margin-top:10px">No loans yet. Add your first loan above.</div></div>
+<script>
+let loans=JSON.parse(localStorage.getItem('prime_loans')||'[]');
+function fmt(n){return '₦'+Number(n).toLocaleString()}
+function render(){
+let lent=0,coll=0;
+loans.forEach(l=>{let total=l.amount*(1+l.interest/100);lent+=total;if(l.status==='Paid')coll+=total});
+document.getElementById('tLent').textContent=fmt(lent);
+document.getElementById('tColl').textContent=fmt(coll);
+document.getElementById('tOut').textContent=fmt(lent-coll);
+document.getElementById('tCount').textContent=loans.filter(l=>l.status!=='Paid').length;
+let h='';loans.slice().reverse().forEach((l,i)=>{
+let idx=loans.length-1-i;let total=l.amount*(1+l.interest/100);
+h+=`<div class="loan"><div class="top"><b>${l.name}</b><span class="badge">${l.status}</span></div><div class="small">${l.phone} • ${l.date}</div><div style="margin-top:6px">Principal: ${fmt(l.amount)} • Interest: ${l.interest}%</div><b class="green">To Repay: ${fmt(total)}</b><br><button class="del" onclick="delLoan(${idx})">Delete</button></div>`});
+document.getElementById('list').innerHTML=h;
+document.getElementById('empty').style.display=loans.length?'none':'block';
+}
+function addLoan(){
+let n=document.getElementById('name').value,a=document.getElementById('amount').value;
+if(!n||!a){alert('Enter name and amount');return}
+loans.push({name:n,phone:document.getElementById('phone').value,amount:+a,interest:+(document.getElementById('interest').value||0),date:document.getElementById('date').value,status:document.getElementById('status').value});
+localStorage.setItem('prime_loans',JSON.stringify(loans));
+['name','phone','amount','interest','date'].forEach(id=>document.getElementById(id).value='');render();
+}
+function delLoan(i){if(confirm('Delete this loan?')){loans.splice(i,1);localStorage.setItem('prime_loans',JSON.stringify(loans));render()}}
+render();
+</script>
+</body>
+</html>
