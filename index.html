@@ -1,68 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prime Capital - LoanTrack</title>
-<style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
-body{margin:0;background:#0f172a;color:#fff;padding:16px}
-.card{background:#1e293b;border-radius:16px;padding:16px;margin-bottom:12px}
-h1{font-size:24px;margin:0}h1 span{color:#22c55e}
-.small{color:#94a3b8;font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.stat{background:#0f172a;border-radius:12px;padding:12px}
-.stat b{font-size:22px;display:block}.green{color:#22c55e}.red{color:#ef4444}.yellow{color:#eab308}
-input,select{width:100%;padding:12px;border-radius:10px;border:0;background:#0f172a;color:#fff;margin-top:8px}
-button{width:100%;padding:13px;border:0;border-radius:10px;background:#22c55e;font-weight:800;margin-top:10px}
-.loan{background:#0f172a;border-radius:12px;padding:12px;margin-top:10px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.badge{padding:4px 8px;border-radius:20px;font-size:11px;background:#334155}
-.del{background:#ef4444;color:#fff;padding:6px 10px;border-radius:8px;width:auto;margin-top:8px}
-</style>
-</head>
+<style>*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,sans-serif}body{margin:0;background:#f1f5f9;color:#0f172a;padding-bottom:90px}.head{background:#0f172a;color:#fff;border-radius:20px;padding:18px;margin:14px}.head h1{margin:0;font-size:22px}.head h1 span{font-size:14px;font-weight:400;color:#94a3b8;display:block}.big{font-size:34px;font-weight:900;margin-top:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 14px}.c{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px #0001}.c b{font-size:22px;display:block;margin-top:6px}.lbl{font-size:12px;color:#64748b;letter-spacing:.5px}.green{background:#10b981;color:#fff}.dark{background:#0f172a;color:#fff}.red{color:#ef4444}.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px}.btn{padding:14px;border:0;border-radius:14px;font-weight:800;font-size:15px}.card{margin:14px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px #0001}input,select,textarea{width:100%;padding:13px;border:1px solid #e2e8f0;border-radius:12px;margin-top:10px;font-size:15px}button.save{width:100%;padding:14px;border:0;border-radius:12px;background:#10b981;color:#fff;font-weight:800;margin-top:12px}.item{background:#f8fafc;border-radius:12px;padding:12px;margin-top:10px}.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-top:1px solid #e2e8f0;padding:10px 0;text-align:center;font-size:12px}.nav div{color:#94a3b8}.nav .on{color:#059669;font-weight:800}.del{background:#fee2e2;color:#ef4444;border:0;padding:6px 10px;border-radius:8px;margin-top:6px}.ok{background:#dcfce7;color:#15803d;border:0;padding:6px 10px;border-radius:8px;margin-top:6px;margin-right:6px}.badge{float:right;background:#fef3c7;color:#92400e;padding:3px 8px;border-radius:20px;font-size:11px}.copy{width:100%;padding:14px;border:0;border-radius:12px;background:#0f172a;color:#fff;font-weight:800;font-size:15px}.consent{background:#fef9c3;border-radius:12px;padding:12px;margin-top:10px;font-size:13px}.consent input{width:auto;margin:0 8px 0 0}.bar{display:flex;align-items:flex-end;gap:14px;height:120px;margin-top:12px;border-bottom:1px solid #e2e8f0;padding:0 10px}.bar div{text-align:center;flex:1}.bar i{display:block;border-radius:8px 8px 0 0;margin:0 auto}</style></head>
 <body>
-<div class="card"><h1>PRIME <span>CAPITAL</span></h1><div class="small">LoanTrack • Manage Loans • Track Repayments</div>
-<div class="grid">
-<div class="stat"><span class="small">Total Lent</span><b id="tLent">₦0</b></div>
-<div class="stat"><span class="small">Collected</span><b class="green" id="tColl">₦0</b></div>
-<div class="stat"><span class="small">Outstanding</span><b class="yellow" id="tOut">₦0</b></div>
-<div class="stat"><span class="small">Active Loans</span><b id="tCount">0</b></div>
-</div></div>
-<div class="card"><h3 style="margin:0">+ Add New Loan</h3>
-<input id="name" placeholder="Borrower Name e.g. Chinedu Okafor">
-<input id="phone" placeholder="Phone Number">
-<input id="amount" type="number" placeholder="Loan Amount ₦">
-<input id="interest" type="number" placeholder="Interest % e.g. 10">
-<input id="date" type="date">
-<select id="status"><option value="Active">Active</option><option value="Paid">Paid</option><option value="Overdue">Overdue</option></select>
-<button onclick="addLoan()">Save Loan</button></div>
-<div class="card"><h3 style="margin:0">All Loans</h3><div id="list"></div><div id="empty" class="small" style="margin-top:10px">No loans yet. Add your first loan above.</div></div>
+<div id="main">
+<div id="dash">
+<div class="head"><h1>🏦 LoanTrack<span>Welcome back • Prime Capital</span></h1><div style="margin-top:14px;color:#94a3b8;font-size:12px;letter-spacing:1px">TOTAL OUTSTANDING</div><div class="big" id="out">₦0</div><div style="font-size:12px;color:#94a3b8;margin-top:6px">Processing Fee ₦10,000 upfront • Interest 30% flat • Late Fee ₦1,000 after due date</div></div>
+<div class="grid"><div class="c"><span class="lbl">LOANS GIVEN</span><b id="given">₦0</b><span class="lbl" id="lc">0 loans</span></div><div class="c green"><span class="lbl" style="color:#fff">COLLECTED</span><b id="coll">₦0</b><span class="lbl" style="color:#fff">All time</span></div><div class="c dark"><span class="lbl" style="color:#94a3b8">OUTSTANDING</span><b id="out2">₦0</b><span class="lbl" style="color:#94a3b8">To be repaid</span></div><div class="c"><span class="lbl">OVERDUE</span><b class="red" id="over">0</b><span class="lbl">loans</span></div></div>
+<div class="card"><b>📊 Loans vs Collected</b><div class="bar"><div><i id="b1" style="width:36px;height:80px;background:#0f172a"></i><span style="font-size:11px">Given</span></div><div><i id="b2" style="width:36px;height:40px;background:#10b981"></i><span style="font-size:11px">Collected</span></div><div><i id="b3" style="width:36px;height:20px;background:#f59e0b"></i><span style="font-size:11px">Outstanding</span></div></div></div>
+<div class="card"><b>💰 Profit & Loss</b><div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px"><div style="background:#f0fdf4;border-radius:12px;padding:12px"><span class="lbl">TOTAL PROFIT</span><b style="color:#059669" id="profit">₦0</b><span class="lbl">Interest 30% + ₦10k fees</span></div><div style="background:#fef2f2;border-radius:12px;padding:12px"><span class="lbl">AT RISK / LOSS</span><b class="red" id="loss">₦0</b><span class="lbl">Overdue principal</span></div></div><div class="lbl" style="margin-top:10px">Profit = Interest (30%) + Processing Fees (₦10,000 per loan, paid upfront). Fee NOT added to interest. Late fee ₦1,000 added only after due date.</div></div>
+<div class="btns"><button class="btn dark" onclick="show('members')">👥 Add Member</button><button class="btn green" onclick="show('loans')">💸 Give Loan</button></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>Recent Loans</b><span style="color:#059669" onclick="show('loans')">View all</span></div><div id="recent"></div></div>
+</div>
+<div id="members" style="display:none"><div class="card"><h3 style="margin:0">👥 Add Member</h3><input id="mName" placeholder="Full Name"><input id="mPhone" placeholder="Phone Number"><input id="mWork" placeholder="Work / Business"><button class="save" onclick="addMember()">Add Member</button></div><div class="card"><h3 style="margin:0">All Members</h3><div id="mList"></div></div></div>
+<div id="loans" style="display:none"><div class="card"><h3 style="margin:0">💸 Give Loan — Calculation Preview</h3><select id="lMember"></select><input id="lAmt" type="number" placeholder="Loan Amount ₦" oninput="calcPreview()"><input id="lDate" type="date"><select id="lStatus"><option>Active</option><option>Paid</option><option>Overdue</option></select><div class="card" style="background:#f8fafc;margin:10px 0" id="preview">Enter amount to see breakdown</div><button class="save" onclick="addLoan()">Give Loan</button></div><div class="card"><h3 style="margin:0">All Loans</h3><div id="lList"></div></div></div>
+<div id="apps" style="display:none"><div style="padding:14px"><h2 style="margin:0">Applications <span style="float:right;font-size:15px;color:#64748b;font-weight:400" id="pend">0 pending</span></h2><div class="card" style="margin:14px 0"><button class="copy" onclick="copyLink()">📋 Copy Application Link</button><div id="copied" style="text-align:center;color:#059669;margin-top:8px;display:none">Link copied! Send to customer ✅</div></div><div class="card"><div style="text-align:center;color:#94a3b8;padding:20px" id="appEmpty">📥<br><b style="color:#64748b">No applications yet.</b><br>Share the application link with customers so they can apply from their phones.</div><div id="appList"></div></div></div></div>
+<div class="nav"><div id="n-dash" class="on" onclick="show('dash')">⊞<br>Dashboard</div><div id="n-members" onclick="show('members')">👥<br>Members</div><div id="n-loans" onclick="show('loans')">💸<br>Loans</div><div id="n-apps" onclick="show('apps')">📋<br>Applications</div></div>
+</div>
+<div id="applyPage" style="display:none;padding:16px"><div class="card"><h2 style="margin:0">🏦 Prime Capital</h2><p style="color:#64748b">Apply for a Loan — Fill all fields</p><input id="aName" placeholder="Full Name *"><input id="aPhone" placeholder="Phone Number *"><input id="aAddr" placeholder="Home Address *"><input id="aWork" placeholder="Work / Business *"><input id="aAmt" type="number" placeholder="Amount You Want ₦ *"><input id="aIncome" type="number" placeholder="Monthly Income ₦"><select id="aIdType"><option>NIN</option><option>Voter's Card</option><option>Driver's License</option></select><input id="aIdNum" placeholder="ID Number (NIN / Voter's Card No) *"><label style="font-size:13px;color:#64748b">Upload Photo of NIN / Voter's Card *</label><input id="aIdPhoto" type="file" accept="image/*" onchange="previewId(this)"><img id="idPreview" style="width:100%;border-radius:12px;margin-top:10px;display:none"><input id="aGuar" placeholder="Guarantor Name *"><input id="aGuarPhone" placeholder="Guarantor Phone *"><select id="aPurpose"><option>Business</option><option>School Fees</option><option>Rent</option><option>Emergency</option><option>Other</option></select><textarea id="aNote" placeholder="Why do you need this loan?"></textarea><div class="consent"><label><input type="checkbox" id="aConsent"> I agree: Processing Fee is <b>₦10,000 fixed, paid upfront</b>, Interest is <b>30% flat</b>, and if I miss due date, <b>₦1,000 late fee</b> will be added. I consent to this fee. *</label></div><button class="save" onclick="submitApp()">Submit Application ✅</button><p style="text-align:center;color:#64748b;font-size:12px">Prime Capital will review and contact you.</p></div></div>
 <script>
-let loans=JSON.parse(localStorage.getItem('prime_loans')||'[]');
+let M=JSON.parse(localStorage.getItem('pc_m')||'[]'),L=JSON.parse(localStorage.getItem('pc_l')||'[]'),A=JSON.parse(localStorage.getItem('pc_a')||'[]'),idImg='';
 function fmt(n){return '₦'+Number(n).toLocaleString()}
-function render(){
-let lent=0,coll=0;
-loans.forEach(l=>{let total=l.amount*(1+l.interest/100);lent+=total;if(l.status==='Paid')coll+=total});
-document.getElementById('tLent').textContent=fmt(lent);
-document.getElementById('tColl').textContent=fmt(coll);
-document.getElementById('tOut').textContent=fmt(lent-coll);
-document.getElementById('tCount').textContent=loans.filter(l=>l.status!=='Paid').length;
-let h='';loans.slice().reverse().forEach((l,i)=>{
-let idx=loans.length-1-i;let total=l.amount*(1+l.interest/100);
-h+=`<div class="loan"><div class="top"><b>${l.name}</b><span class="badge">${l.status}</span></div><div class="small">${l.phone} • ${l.date}</div><div style="margin-top:6px">Principal: ${fmt(l.amount)} • Interest: ${l.interest}%</div><b class="green">To Repay: ${fmt(total)}</b><br><button class="del" onclick="delLoan(${idx})">Delete</button></div>`});
-document.getElementById('list').innerHTML=h;
-document.getElementById('empty').style.display=loans.length?'none':'block';
-}
-function addLoan(){
-let n=document.getElementById('name').value,a=document.getElementById('amount').value;
-if(!n||!a){alert('Enter name and amount');return}
-loans.push({name:n,phone:document.getElementById('phone').value,amount:+a,interest:+(document.getElementById('interest').value||0),date:document.getElementById('date').value,status:document.getElementById('status').value});
-localStorage.setItem('prime_loans',JSON.stringify(loans));
-['name','phone','amount','interest','date'].forEach(id=>document.getElementById(id).value='');render();
-}
-function delLoan(i){if(confirm('Delete this loan?')){loans.splice(i,1);localStorage.setItem('prime_loans',JSON.stringify(loans));render()}}
+function calcPreview(){let a=+document.getElementById('lAmt').value||0;let intr=a*0.30;document.getElementById('preview').innerHTML=`Principal: <b>${fmt(a)}</b><br>Interest 30% flat: <b>${fmt(intr)}</b><br>Processing Fee: <b>₦10,000 upfront (NOT added to repay)</b><br>Late Fee: <b>₦1,000 only after due date</b><br><b>Total to Repay: ${fmt(a+intr)}</b>`}
+function show(t){['dash','members','loans','apps'].forEach(x=>{document.getElementById(x).style.display=x==t?'block':'none';document.getElementById('n-'+x).className=x==t?'on':''});window.scrollTo(0,0)}
+function copyLink(){let link=location.origin+location.pathname+'?apply=1';navigator.clipboard.writeText(link).then(()=>{document.getElementById('copied').style.display='block'})}
+function previewId(el){let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{idImg=e.target.result;let im=document.getElementById('idPreview');im.src=idImg;im.style.display='block'};r.readAsDataURL(f)}
+function render(){let given=0,coll=0,profit=0,loss=0; L.forEach(l=>{let intr=l.a*0.30,tot=l.a+intr;given+=tot;if(l.s=='Paid'){coll+=tot;profit+=intr+10000} else {profit+=0} if(l.s=='Overdue'){loss+=l.a;tot+=1000}});
+let out=given-coll;document.getElementById('out').textContent=fmt(out);document.getElementById('out2').textContent=fmt(out);document.getElementById('given').textContent=fmt(given);document.getElementById('coll').textContent=fmt(coll);document.getElementById('lc').textContent=L.length+' loans';document.getElementById('over').textContent=L.filter(l=>l.s=='Overdue').length;
+document.getElementById('profit').textContent=fmt(profit);document.getElementById('loss').textContent=fmt(loss);
+let max=Math.max(given,coll,out,1);document.getElementById('b1').style.height=(given/max*100)+'px';document.getElementById('b2').style.height=(coll/max*100)+'px';document.getElementById('b3').style.height=(out/max*100)+'px';
+document.getElementById('mList').innerHTML=M.length?M.map((m,i)=>`<div class="item"><b>${m.n}</b><br><span style="color:#64748b;font-size:13px">${m.p} • ${m.w||''}</span><br><button class="del" onclick="delM(${i})">Delete</button></div>`).join(''):'<p style="color:#64748b">No members yet</p>';
+document.getElementById('lMember').innerHTML=M.length?M.map(m=>`<option>${m.n}</option>`).join(''):'<option>Add member first</option>';
+let lh=L.slice().reverse().map((l,i)=>{let idx=L.length-1-i,intr=l.a*0.30,tot=l.a+intr+(l.s=='Overdue'?1000:0);return `<div class="item"><b>${l.m}</b><br><span style="color:#64748b;font-size:13px">${l.d} • ${l.s} • Interest 30% = ${fmt(intr)} • Fee ₦10,000 upfront</span><br>Principal ${fmt(l.a)} • <b>To Repay ${fmt(tot)}</b>${l.s=='Overdue'?'<br><span style="color:#ef4444;font-size:12px">+ ₦1,000 late fee included</span>':''}<br><button class="del" onclick="delL(${idx})">Delete</button></div>`}).join('');
+document.getElementById('lList').innerHTML=lh||'<p style="color:#64748b">No loans yet</p>';document.getElementById('recent').innerHTML=lh||'<p style="color:#64748b">No loans yet.</p>';
+document.getElementById('pend').textContent=A.filter(a=>a.st=='Pending').length+' pending';document.getElementById('appEmpty').style.display=A.length?'none':'block';
+document.getElementById('appList').innerHTML=A.slice().reverse().map((a,i)=>{let idx=A.length-1-i;return `<div class="item"><b>${a.n}</b><span class="badge">${a.st}</span><br><span style="color:#64748b;font-size:13px">${a.p} • ${a.w} • Wants ${fmt(a.amt)} • ${a.purp} • ID: ${a.idType} ${a.idNum}</span><br>${a.img?`<img src="${a.img}" style="width:100%;border-radius:10px;margin-top:8px">`:''}<br><span style="font-size:13px">Guarantor: ${a.guar} (${a.guarPhone}) • Income ${fmt(a.inc||0)}</span><br><span style="font-size:12px;color:#059669">✅ Consented to ₦10k fee + 30% + ₦1k late fee</span><br>${a.st=='Pending'?`<button class="ok" onclick="appAct(${idx},'Approved')">Approve ✅</button><button class="del" onclick="appAct(${idx},'Rejected')">Reject</button><button class="ok" onclick="appToMember(${idx})">Add as Member</button>`:''}</div>`}).join('');}
+function addMember(){let n=document.getElementById('mName').value,p=document.getElementById('mPhone').value;if(!n||!p){alert('Enter name and phone');return}M.push({n,p,w:document.getElementById('mWork').value});localStorage.setItem('pc_m',JSON.stringify(M));render();show('members')}
+function addLoan(){let m=document.getElementById('lMember').value,a=document.getElementById('lAmt').value;if(!a||!M.length){alert('Add member and amount');return}L.push({m,a:+a,d:document.getElementById('lDate').value,s:document.getElementById('lStatus').value});localStorage.setItem('pc_l',JSON.stringify(L));render();show('dash')}
+function submitApp(){let n=document.getElementById('aName').value,p=document.getElementById('aPhone').value,amt=document.getElementById('aAmt').value,idn=document.getElementById('aIdNum').value;if(!n||!p||!amt||!idn){alert('Fill Name, Phone, Amount and ID Number');return}if(!document.getElementById('aConsent').checked){alert('You must tick consent to ₦10,000 fee + 30% interest + ₦1,000 late fee to continue');return}if(!idImg){alert('Please upload photo of NIN / Voter Card');return}A.push({n,p,addr:document.getElementById('aAddr').value,w:document.getElementById('aWork').value,amt:+amt,inc:+(document.getElementById('aIncome').value||0),purp:document.getElementById('aPurpose').value,idType:document.getElementById('aIdType').value,idNum:idn,img:idImg,guar:document.getElementById('aGuar').value,guarPhone:document.getElementById('aGuarPhone').value,st:'Pending'});localStorage.setItem('pc_a',JSON.stringify(A));document.getElementById('applyPage').innerHTML='<div class="card" style="text-align:center;padding:30px"><h2>✅ Application Sent!</h2><p>Fee: ₦10,000 upfront • Interest 30% • Late fee ₦1,000 after due date<br>Prime Capital go contact you soon.</p></div>';}
+function appAct(i,s){A[i].st=s;localStorage.setItem('pc_a',JSON.stringify(A));render()}
+function appToMember(i){let a=A[i];if(!M.find(m=>m.p==a.p))M.push({n:a.n,p:a.p,w:a.w});localStorage.setItem('pc_m',JSON.stringify(M));A[i].st='Approved';localStorage.setItem('pc_a',JSON.stringify(A));render();alert('Added as Member ✅')}
+function delM(i){if(confirm('Delete?')){M.splice(i,1);localStorage.setItem('pc_m',JSON.stringify(M));render()}}
+function delL(i){if(confirm('Delete?')){L.splice(i,1);localStorage.setItem('pc_l',JSON.stringify(L));render()}}
+if(location.search.includes('apply=1')){document.getElementById('main').style.display='none';document.getElementById('applyPage').style.display='block';document.body.style.paddingBottom='20px';}
 render();
-</script>
-</body>
-</html>
+</script></body></html>
